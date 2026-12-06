@@ -1,0 +1,27 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: hostelease-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/hostelease?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:hostelease_user}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+app:
+  jwt:
+    secret: ${JWT_SECRET:}          # REQUIRED, min 32 chars. No default on purpose.
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  seed:
+    enabled: ${APP_SEED_ENABLED:false}   # development-only demo data
+  demo-mode: ${APP_DEMO_MODE:false}      # forgot-password returns the reset token in the response
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
